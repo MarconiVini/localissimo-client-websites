@@ -10,7 +10,7 @@ gem "sqlite3", ">= 2.1"
 # Pinned to 7.x: puma 8 changed the thread model and starves SQLite in
 # system tests (database is locked). Security fix requires >= 7.2.1.
 # (mesmo pin do Localissimo — Gemfile:10-12)
-gem "puma", "~> 7.2.1"
+gem "puma", "~> 8.2.0"
 # json 3.x removes create_additions from JSON.parse, breaking session cookie
 # decoding on ActiveSupport 8.1. Pin to 2.x (CVE fix needs >= 2.19.9) until
 # Rails supports json 3. (mesmo pin do Localissimo — Gemfile:13-16)
