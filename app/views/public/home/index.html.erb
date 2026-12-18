@@ -1,0 +1,23 @@
+<main class="mx-auto max-w-3xl px-6 py-16">
+  <p class="text-xs uppercase tracking-widest opacity-60">Localissimo Client Websites</p>
+  <h1 class="mt-2 text-3xl font-bold">Sites hospedados na plataforma</h1>
+  <p class="mt-3 text-sm opacity-70">
+    Você está em <code class="rounded bg-gray-100 px-1"><%= request.host %></code>.
+    Cada cliente tem o próprio host: <code class="rounded bg-gray-100 px-1">{slug}.<%= Rails.configuration.x.platform_host %></code>
+  </p>
+
+  <ul class="mt-10 space-y-4">
+    <% @tenants.each do |tenant| %>
+      <li class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-gray-200 p-5">
+        <div>
+          <p class="font-semibold"><%= tenant.name %></p>
+          <p class="text-sm opacity-70"><%= tenant.tagline %></p>
+        </div>
+        <a href="<%= tenant_preview_url(tenant) %>"
+           class="text-sm font-medium underline hover:opacity-70">
+          Ver site →
+        </a>
+      </li>
+    <% end %>
+  </ul>
+</main>

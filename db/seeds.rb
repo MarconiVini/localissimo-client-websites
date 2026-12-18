@@ -1,9 +1,18 @@
-# This file should ensure the existence of records required to run the application in every environment (production,
-# development, test). The code here should be idempotent so that it can be executed at any point in every environment.
-# The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
-#
-# Example:
-#
-#   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
-#     MovieGenre.find_or_create_by!(name: genre_name)
-#   end
+# Seeds da plataforma (idempotentes).
+# Clientes de exemplo — os dois "tenants" de teste do SPEC §3/§15.
+TENANTS = [
+  {
+    name: "Maria Cecília",
+    slug: "maria-cecilia",
+    tagline: "Confeitaria artesanal — doces feitos com carinho desde 2015"
+  },
+  {
+    name: "Passarelli Burger",
+    slug: "passarelli-burger",
+    tagline: "Smash burger na brasa — o sabor que virou tradição"
+  }
+].freeze
+
+TENANTS.each do |attrs|
+  Tenant.find_or_create_by!(slug: attrs[:slug]) { |tenant| tenant.assign_attributes(attrs) }
+end

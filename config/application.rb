@@ -35,6 +35,11 @@ module LocalissimoClientWebsites
     #
     config.time_zone = "America/Sao_Paulo"
     config.i18n.default_locale = :"pt-BR"
+
+    # Domínio base da resolução de tenant por host (SPEC §3). Dev: lvh.me
+    # (wildcard DNS público → 127.0.0.1, preview {slug}.lvh.me). Produção:
+    # PLATFORM_HOST definido no deploy.yml.
+    config.x.platform_host = ENV.fetch("PLATFORM_HOST", "lvh.me")
     # config.eager_load_paths << Rails.root.join("extras")
   end
 end

@@ -44,8 +44,12 @@ Rails.application.configure do
   config.action_mailer.default_url_options = { host: "app.lvh.me", port: 3000 }
 
   # Host authorization: aceitar os hosts do desenvolvimento multi-tenant.
+  # String com ponto inicial = subdomínios de lvh.me; o Rails próprio trata a
+  # porta não-standard (sanitize_string adiciona PORT_REGEX opcional).
+  # NÃO usar regexp com (^|\.) prefixo: o Rails ancora entradas regexp em
+  # /\A...\z/ e elas nunca casam com subdomínio (sanitize_regexp).
   # Produção NÃO fixa config.hosts — os domínios dos clientes variam.
-  config.hosts << /(^|\.)lvh\.me$/
+  config.hosts << ".lvh.me"
 
   # Print deprecation notices to the Rails logger.
   config.active_support.deprecation = :log

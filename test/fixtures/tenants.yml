@@ -1,0 +1,15 @@
+maria_cecilia:
+  name: "Maria Cecília"
+  slug: "maria-cecilia"
+  tagline: "Confeitaria artesanal — doces feitos com carinho desde 2015"
+
+passarelli_burger:
+  name: "Passarelli Burger"
+  slug: "passarelli-burger"
+  tagline: "Smash burger na brasa — o sabor que virou tradição"
+
+# Tenant SEM view/layout dedicado — exercita o fallback genérico (SPEC §6).
+probe_bar:
+  name: "Bar Exemplo"
+  slug: "probe-bar"
+  tagline: "Site institucional de exemplo"

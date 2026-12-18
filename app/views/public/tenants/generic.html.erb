@@ -1,0 +1,26 @@
+<% content_for :title, "#{@tenant.name} — #{@tenant.tagline}" %>
+
+<main class="mx-auto max-w-4xl px-6 py-20">
+  <section class="text-center">
+    <h1 class="text-4xl font-semibold text-gray-900"><%= @tenant.name %></h1>
+    <p class="mt-4 text-lg text-gray-600"><%= @tenant.tagline %></p>
+    <a href="#contato"
+       class="inline-block mt-8 rounded-full bg-indigo-600 px-6 py-3 text-sm font-medium text-white hover:bg-indigo-500">
+      Fale conosco
+    </a>
+  </section>
+
+  <section class="mt-16 rounded-2xl border border-gray-200 p-8 text-center text-gray-600">
+    <h2 class="text-lg font-medium text-gray-900">Site em construção</h2>
+    <p class="mt-2 text-sm">
+      O conteúdo institucional deste cliente está sendo preparado. Volte em breve.
+    </p>
+  </section>
+
+  <section id="contato" class="mt-16 text-center text-sm text-gray-600">
+    <h2 class="text-lg font-medium text-gray-900">Contato</h2>
+    <p class="mt-2">
+      Em breve: telefone, WhatsApp e endereço de <%= @tenant.name %>.
+    </p>
+  </section>
+</main>
