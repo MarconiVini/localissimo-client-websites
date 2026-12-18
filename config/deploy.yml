@@ -1,0 +1,71 @@
+# Deploy Localissimo Client Websites — droplet DO própria (SPEC §2: nunca na
+# mesma máquina do Localissimo) + kamal-proxy (TLS) + GHCR.
+# Mesmo playbook do irmão; sinergia de playbook, nunca de máquina.
+service: localissimo-client-websites
+
+image: ghcr.io/marconivini/localissimo-client-websites
+
+servers:
+  web:
+    - 000.000.000.000      # TODO(Fase 0): IP público da droplet da plataforma (criar 2 GiB)
+
+# TLS na origem (Let's Encrypt, por host roteado — é o mesmo mecanismo que
+# servirá os domínios dos clientes, SPEC §10) — exige assume_ssl/force_ssl
+# em production.rb.
+proxy:
+  ssl: true
+  host: sites.exemplo.com.br   # TODO(Fase 0): domínio da plataforma (decisão pendente, SPEC §14)
+  healthcheck:
+    path: /up
+
+# kamal-proxy passa a servir as páginas de erro estáticas (public/{status}.html)
+# em queda do container (503) e timeout (504) — 404/500 por tenant continuam
+# dentro do Rails (SPEC §11). Chave de TOPO: o kamal 2.12 rejeita aninhada em
+# proxy: ("proxy: unknown key").
+error_pages_path: public
+
+registry:
+  server: ghcr.io
+  username: MarconiVini
+  password:
+    - KAMAL_REGISTRY_PASSWORD
+
+env:
+  secret:
+    - RAILS_MASTER_KEY
+  clear:
+    PLATFORM_HOST: sites.exemplo.com.br   # TODO: mesmo domínio do proxy.host — resolução de tenant preview
+    SOLID_QUEUE_IN_PUMA: true   # Solid Queue dentro do Puma (1 máquina só)
+    WEB_CONCURRENCY: 1          # 1 processo Puma — conservador para SQLite
+    RAILS_MAX_THREADS: 5        # threads moderadas p/ SQLite
+
+aliases:
+  console: app exec --interactive --reuse "bin/rails console"
+  shell: app exec --interactive --reuse "bash"
+  logs: app logs -f
+  dbc: app exec --interactive --reuse "bin/rails dbconsole"
+
+# Bancos SQLite (/rails/storage/production*.sqlite3)
+volumes:
+  - "client_websites_storage:/rails/storage"
+
+asset_path: /rails/public/assets
+
+builder:
+  arch: amd64
+
+# Litestream: replica storage/production.sqlite3 -> B2, continuamente (SPEC §11:
+# backup com drill de restore documentado). Monta o MESMO volume do app (em /data).
+accessories:
+  litestream:
+    image: litestream/litestream:0.5.17
+    host: 000.000.000.000       # TODO(Fase 0): mesmo IP da droplet
+    cmd: replicate
+    files:
+      - config/litestream.yml:/etc/litestream.yml
+    env:
+      secret:
+        - LITESTREAM_ACCESS_KEY_ID
+        - LITESTREAM_SECRET_ACCESS_KEY
+    volumes:
+      - "client_websites_storage:/data"

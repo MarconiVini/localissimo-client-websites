@@ -1,0 +1,27 @@
+test:
+  service: Disk
+  root: <%= Rails.root.join("tmp/storage") %>
+
+local:
+  service: Disk
+  root: <%= Rails.root.join("storage") %>
+
+# Cloudflare R2 via API S3 — bucket PRÓPRIO da plataforma (não o do
+# Localissimo; SPEC §2: mesma forma de config, bucket e credenciais separados).
+# Credenciais em Rails credentials (aws:).
+# As URLs servidas ao browser são presigned (redirect 302 do app para o
+# endpoint do R2, que roda no edge da Cloudflare) — egress US$0.
+amazon:
+  service: S3
+  access_key_id: <%= Rails.application.credentials.dig(:aws, :access_key_id) %>
+  secret_access_key: <%= Rails.application.credentials.dig(:aws, :secret_access_key) %>
+  region: auto
+  bucket: <%= Rails.application.credentials.dig(:aws, :bucket) %>
+  endpoint: <%= Rails.application.credentials.dig(:aws, :endpoint) %>
+  force_path_style: true
+  # O aws-sdk-core >= 3.190 adiciona checksum CRC32 a todo upload por padrão
+  # (when_supported); o R2 rejeita a combinação com o Content-MD5 do Active
+  # Storage ("You can only specify one non-default checksum at a time").
+  request_checksum_calculation: "when_required"
+  upload:
+    cache_control: "public, max-age=31536000, immutable"

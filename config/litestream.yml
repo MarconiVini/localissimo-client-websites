@@ -1,0 +1,13 @@
+# Credenciais B2 entram por env do accessory (LITESTREAM_ACCESS_KEY_ID /
+# LITESTREAM_SECRET_ACCESS_KEY em .kamal/secrets) — o entrypoint da imagem
+# oficial as lê automaticamente; não colocar keys neste arquivo.
+# Drill de restore mensal documentado é requisito do SPEC §11 — backup não
+# testado não é backup.
+dbs:
+  - path: /data/production.sqlite3   # = client_websites_storage:/rails/storage/production.sqlite3
+    replica:                         # v0.5: singular — o mapa nomeado em `replicas:` era sintaxe do v0.3
+      type: s3
+      bucket: client-websites-backup              # TODO(Fase 0): criar bucket no B2 com este nome (ou ajustar aqui)
+      path: client-websites-primary
+      endpoint: s3.us-east-005.backblazeb2.com    # TODO(Fase 0): região real do bucket (via b2_authorize_account)
+      force-path-style: true                      # opcional no v0.5+ (auto-detecta B2)
