@@ -14,7 +14,7 @@ gem "puma", "~> 7.2.1"
 # json 3.x removes create_additions from JSON.parse, breaking session cookie
 # decoding on ActiveSupport 8.1. Pin to 2.x (CVE fix needs >= 2.19.9) until
 # Rails supports json 3. (mesmo pin do Localissimo — Gemfile:13-16)
-gem "json", "~> 2.21"
+gem "json", "~> 3.3"
 # Use JavaScript with ESM import maps [https://github.com/rails/importmap-rails]
 gem "importmap-rails"
 # Hotwire's SPA-like page accelerator [https://turbo.hotwired.dev]
